@@ -1,8 +1,8 @@
-#include "Messages.hpp"
 #include <iostream>
 #include <string>
+#include "Messages.hpp"
 
-static const char* HELP_SUBMESSAGE = "Try again or type 'help' to see all valid commands!";
+static const char *HELP_SUBMESSAGE = "Try again or type 'help' to see all valid commands!";
 
 void printNotEnoughArgumentsError()
 {
@@ -37,10 +37,37 @@ void printHelp()
               << "save - save the currently open file\n"
               << "saveas <file> - saves the currenty open file in <file>\n"
               << "help - prints this information\n"
-              << "exit - exits the program\n";
+              << "exit - exits the program\n"
+              << "print - prints the table\n"
+              << "edit R<M>C<N> value - replace row M col N with value\n";
 }
 
 void printExitMessage()
 {
     std::cout << "Exiting the program...\n";
+}
+
+void printInvalidAddress()
+{
+    std::cout << "Invalid cell address!\n";
+}
+
+void printErrorSavingFile()
+{
+    std::cout << "Error saving file!\n";
+}
+
+void printErrorReadingCell(size_t row, size_t col, const std::string &data)
+{
+    std::cout << "Error: row " << row << " col " << col << ", " << data << " is unknown data type!\n";
+}
+
+void printInvalidValue(const std::string &value)
+{
+    std::cout << "The value " << value << " is invalid!\n";
+}
+
+void printFileNotOpen()
+{
+    std::cout << "File must be open to execute this command!\n";
 }

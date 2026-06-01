@@ -1,12 +1,9 @@
 #include <iostream>
 #include <string>
-#include <sstream>
-#include <vector>
-#include "Messages.hpp"
-
+#include "CommandHandler.hpp"
 
 int main()
 {
-
+    CommandHandler handler;
+    handler.run();
 }
-
